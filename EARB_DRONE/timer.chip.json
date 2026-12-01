@@ -1,0 +1,17 @@
+{
+  "id": "timer-chip",
+  "name": "Timer Chip",
+  "author": "Timothy Mathias",
+  "pins": [
+    "",
+    "",
+    "",
+    "GND",
+    "VCC",
+    "TIMER0",
+    "TIMER1",
+    "TIMER2",
+    "TIMER3",
+    ""
+  ]
+}

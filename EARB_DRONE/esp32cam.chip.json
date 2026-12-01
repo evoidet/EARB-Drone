@@ -1,0 +1,10 @@
+{
+  "name": "ESP32-CAM",
+  "author": "IoT",
+  "pins": [
+    "",
+    "",
+    "GND",
+    "5V"
+  ]
+}

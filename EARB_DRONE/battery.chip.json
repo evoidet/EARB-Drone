@@ -1,0 +1,20 @@
+{
+  "name": "Battery",
+  "author": "Uri Shaked",
+  "pins": [
+    "GND",
+    "","",
+    "OUT"
+
+  ],
+  "controls": [
+    {
+      "id": "voltage",
+      "label": "Analog voltage",
+      "type": "range",
+      "min": 0,
+      "max": 5,
+      "step": 0.1
+    }
+  ]
+}

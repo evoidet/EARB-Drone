@@ -1,0 +1,22 @@
+{
+  "name": "Digital Output",
+  "author": "Uri Shaked",
+  "pins": [
+    "OUT0",
+    "OUT1",
+    "OUT2",
+    "OUT3",
+    "OUT4",
+    "OUT5",
+    "OUT6",
+    "OUT7",
+    "EXTOUT7",
+    "EXTOUT6",
+    "EXTOUT5",
+    "EXTOUT4",
+    "EXTOUT3",
+    "EXTOUT2",
+    "EXTOUT1",
+    "EXTOUT0"
+  ]
+}

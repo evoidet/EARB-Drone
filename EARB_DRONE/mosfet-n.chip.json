@@ -1,0 +1,13 @@
+{
+  "name": "MOSFET-N",
+  "author": "Nash Barden",
+  "pins": [
+    "GATE",
+    "DRAIN",
+    "SOURCE",
+    "",
+    "",
+    ""
+  ],
+  "chip": "mosfet-n.c"
+}

@@ -1,0 +1,13 @@
+{
+  "name": "tp4056",
+  "author": "",
+  "pins": [
+    "VCC",
+    "GND",
+    "OUT-",
+    "OUT+",
+    "B-",
+    "B+"
+  ],
+  "controls": []
+}
