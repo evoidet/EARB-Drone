@@ -1,7 +1,7 @@
 {
   "name": "DC Motor",
   "author": "PBL demo",
-  "pins": ["M+", "M-"],
+  "pins": ["M+", "", "", "M-"],
   "controls": [],
   "display": { "width": 64, "height": 64 }
 }

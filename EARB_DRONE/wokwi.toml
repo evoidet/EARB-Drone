@@ -1,0 +1,32 @@
+[wokwi]
+version = 1
+firmware = ".pio/build/esp32doit-devkit-v1/firmware.bin"
+elf = ".pio/build/esp32doit-devkit-v1/firmware.elf"
+
+[[chip]]
+name = "battery"
+binary = "battery.chip.wasm"
+
+[[chip]]
+name = "boost"
+binary = "boost.chip.wasm"
+
+[[chip]]
+name = "dc-motor"
+binary = "dc-motor.chip.wasm"
+
+[[chip]]
+name = "diode"
+binary = "diode.chip.wasm"
+
+[[chip]]
+name = "esp32cam"
+binary = "esp32cam.chip.wasm"
+
+[[chip]]
+name = "mosfet-n"
+binary = "mosfet-n.chip.wasm"
+
+[[chip]]
+name = "tp4056"
+binary = "tp4056.chip.wasm"

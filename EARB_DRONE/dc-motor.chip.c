@@ -9,6 +9,7 @@
 
 typedef struct {
   pin_t p, m;
+  bool low_side;
   int state;            // +1 forward, -1 reverse, 0 off
   uint64_t last_t;      // time of the last pin change (ns)
   double acc;           // signed on-time accumulated in this frame (ns)
@@ -19,6 +20,11 @@ typedef struct {
 } chip_t;
 
 static int drive(chip_t *c) {
+  // The EARB circuit has an analog battery and a digital low-side switch.
+  // Reading the battery DAC as a digital pin gives a false reverse command.
+  if (c->low_side) {
+    return pin_adc_read(c->p) > 0.0f && !pin_read(c->m);
+  }
   uint32_t a = pin_read(c->p), b = pin_read(c->m);
   return (a && !b) ? 1 : (b && !a) ? -1 : 0;
 }
@@ -62,6 +68,9 @@ static void draw(chip_t *c) {
 static void on_frame(void *ud) {
   chip_t *c = ud;
   accumulate(c);
+  if (c->low_side) {
+    c->state = drive(c);  // Analog supply changes do not generate digital edges.
+  }
   double duty = c->acc / (FRAME_US * 1000.0);
   c->acc = 0;
   c->speed += (duty - c->speed) * 0.25;                  // a little inertia
@@ -73,13 +82,16 @@ static void on_frame(void *ud) {
 
 void chip_init(void) {
   chip_t *c = calloc(1, sizeof(chip_t));
-  c->p = pin_init("M+", INPUT);
+  c->low_side = attr_read(attr_init("lowSide", 0)) != 0;
+  c->p = pin_init("M+", c->low_side ? ANALOG : INPUT);
   c->m = pin_init("M-", INPUT);
   c->state = drive(c);
   c->last_t = get_sim_nanos();
   c->fb = framebuffer_init(&c->w, &c->h);
   const pin_watch_config_t w = { .edge = BOTH, .pin_change = on_pin, .user_data = c };
-  pin_watch(c->p, &w);
+  if (!c->low_side) {
+    pin_watch(c->p, &w);
+  }
   pin_watch(c->m, &w);
   const timer_config_t tc = { .callback = on_frame, .user_data = c };
   timer_start(timer_init(&tc), FRAME_US, true);

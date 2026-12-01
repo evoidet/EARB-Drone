@@ -1,1 +1,1 @@
-{ "name": "DC-DC Boost MT3608", "author": "Kelompok 4", "pins": ["VIN_P", "VIN_N", "VOUT_P", "VOUT_N"] }
+{ "name": "DC-DC Boost", "author": "Kelompok 4", "pins": ["VIN_P", "VIN_N", "VOUT_P", "VOUT_N"] }
