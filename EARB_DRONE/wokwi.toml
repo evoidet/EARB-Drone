@@ -1,7 +1,7 @@
 [wokwi]
 version = 1
-firmware = ".pio/build/esp32-s3-wokwi/firmware.bin"
-elf = ".pio/build/esp32-s3-wokwi/firmware.elf"
+firmware = ".pio/build/esp32-cam-wokwi/firmware.bin"
+elf = ".pio/build/esp32-cam-wokwi/firmware.elf"
 
 [[chip]]
 name = "battery"
@@ -22,10 +22,6 @@ binary = "diode.chip.wasm"
 [[chip]]
 name = "mosfet-n"
 binary = "mosfet-n.chip.wasm"
-
-[[chip]]
-name = "ov2640"
-binary = "ov2640.chip.wasm"
 
 [[chip]]
 name = "tp4056"
