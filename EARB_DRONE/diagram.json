@@ -94,7 +94,7 @@
       "top": -315,
       "left": -620,
       "attrs": {
-        "text": "MOTOR BANK: UNPOWERED / no PWM"
+        "text": "MOTOR BANK: power link normally OPEN"
       }
     },
     {
@@ -103,16 +103,16 @@
       "top": -290,
       "left": -350,
       "attrs": {
-        "text": "10 kOhm gate pull-downs"
+        "text": "MOSFET + 10k pull-down + 100R gate resistor"
       }
     },
     {
       "type": "wokwi-text",
       "id": "futureLabel",
-      "top": 160,
-      "left": 390,
+      "top": 100,
+      "left": 100,
       "attrs": {
-        "text": "Future: external PWM controller\nNot yet connected or validated"
+        "text": "PCA9685 / I2C 0x40\nPassive wiring model only\nOE HIGH = outputs disabled"
       }
     },
     {
@@ -162,7 +162,7 @@
       "top": -246,
       "left": -765,
       "attrs": {
-        "text": "M1 / OFF"
+        "text": "M1 / PWM0"
       }
     },
     {
@@ -203,7 +203,7 @@
       "top": -96,
       "left": -765,
       "attrs": {
-        "text": "M2 / OFF"
+        "text": "M2 / PWM1"
       }
     },
     {
@@ -244,7 +244,7 @@
       "top": 54,
       "left": -765,
       "attrs": {
-        "text": "M3 / OFF"
+        "text": "M3 / PWM2"
       }
     },
     {
@@ -285,7 +285,69 @@
       "top": 204,
       "left": -765,
       "attrs": {
-        "text": "M4 / OFF"
+        "text": "M4 / PWM3"
+      }
+    },
+    {
+      "type": "chip-pca9685",
+      "id": "pwm1",
+      "top": 190,
+      "left": 100,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "powerLink",
+      "top": -410,
+      "left": -350,
+      "attrs": {
+        "value": "",
+        "bounce": "0"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "powerLinkLabel",
+      "top": -370,
+      "left": -350,
+      "attrs": {
+        "text": "Motor supply disconnect\nLEFT = OFF (bench)"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rg1",
+      "top": -240,
+      "left": -210,
+      "attrs": {
+        "value": "100"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rg2",
+      "top": -90,
+      "left": -210,
+      "attrs": {
+        "value": "100"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rg3",
+      "top": 60,
+      "left": -210,
+      "attrs": {
+        "value": "100"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rg4",
+      "top": 210,
+      "left": -210,
+      "attrs": {
+        "value": "100"
       }
     }
   ],
@@ -492,6 +554,114 @@
       "esp1:14",
       "imu1:SCL",
       "blue",
+      []
+    ],
+    [
+      "esp1:3V3",
+      "pwm1:VCC",
+      "yellow",
+      []
+    ],
+    [
+      "esp1:GND.1",
+      "pwm1:GND",
+      "black",
+      []
+    ],
+    [
+      "esp1:13",
+      "pwm1:SDA",
+      "green",
+      []
+    ],
+    [
+      "esp1:14",
+      "pwm1:SCL",
+      "blue",
+      []
+    ],
+    [
+      "pwm1:VCC",
+      "pwm1:OE",
+      "yellow",
+      []
+    ],
+    [
+      "chip6:OUT",
+      "powerLink:3",
+      "red",
+      []
+    ],
+    [
+      "powerLink:2",
+      "chip1:M+",
+      "red",
+      []
+    ],
+    [
+      "pwm1:PWM0",
+      "rg1:1",
+      "purple",
+      []
+    ],
+    [
+      "rg1:2",
+      "q1:GATE",
+      "purple",
+      []
+    ],
+    [
+      "chip1:M+",
+      "chip2:M+",
+      "red",
+      []
+    ],
+    [
+      "pwm1:PWM1",
+      "rg2:1",
+      "purple",
+      []
+    ],
+    [
+      "rg2:2",
+      "q2:GATE",
+      "purple",
+      []
+    ],
+    [
+      "chip1:M+",
+      "chip3:M+",
+      "red",
+      []
+    ],
+    [
+      "pwm1:PWM2",
+      "rg3:1",
+      "purple",
+      []
+    ],
+    [
+      "rg3:2",
+      "q3:GATE",
+      "purple",
+      []
+    ],
+    [
+      "chip1:M+",
+      "chip4:M+",
+      "red",
+      []
+    ],
+    [
+      "pwm1:PWM3",
+      "rg4:1",
+      "purple",
+      []
+    ],
+    [
+      "rg4:2",
+      "q4:GATE",
+      "purple",
       []
     ]
   ],

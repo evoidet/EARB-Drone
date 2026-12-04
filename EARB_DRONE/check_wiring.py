@@ -30,20 +30,27 @@ def check(path):
                 raise ValueError("Unknown component: " + endpoint)
         graph[a].add(b); graph[b].add(a)
     nets = [
-        {"chip6:OUT", "chip7:VIN_P"},
+        {"chip6:OUT", "chip7:VIN_P", "powerLink:3"},
         {"chip7:VOUT_P", "esp1:5V"},
-        {"esp1:3V3", "imu1:VCC"},
-        {"esp1:13", "imu1:SDA"},
-        {"esp1:14", "imu1:SCL"},
+        {"esp1:3V3", "imu1:VCC", "pwm1:VCC", "pwm1:OE"},
+        {"esp1:13", "imu1:SDA", "pwm1:SDA"},
+        {"esp1:14", "imu1:SCL", "pwm1:SCL"},
     ]
-    ground = {"chip6:GND", "chip7:VIN_N", "chip7:VOUT_N", "esp1:GND.1", "imu1:GND", "imu1:AD0"}
+    ground = {"chip6:GND", "chip7:VIN_N", "chip7:VOUT_N", "esp1:GND.1", "imu1:GND", "imu1:AD0", "pwm1:GND"}
+    if parts["powerLink"]["type"] != "wokwi-slide-switch" or parts["powerLink"]["attrs"].get("value", "") != "":
+        raise ValueError("Motor power link must start open")
+    if parts["pwm1"]["type"] != "chip-pca9685":
+        raise ValueError("PWM footprint missing")
+    nets.append({"powerLink:2"} | {f"chip{i}:M+" for i in range(1,5)} | {f"d{i}:CATHODE" for i in range(1,5)})
     for i in range(1,5):
         if parts[f"r{i}"]["attrs"]["value"] != "10000":
             raise ValueError("Incorrect pull-down")
         ground.update({f"q{i}:SOURCE", f"r{i}:1"})
-        nets.extend([{f"q{i}:GATE", f"r{i}:2"},
+        if parts[f"rg{i}"]["attrs"]["value"] != "100":
+            raise ValueError("Incorrect gate series resistor")
+        nets.extend([{f"q{i}:GATE", f"r{i}:2", f"rg{i}:2"},
                      {f"q{i}:DRAIN", f"chip{i}:M-", f"d{i}:ANODE"},
-                     {f"chip{i}:M+", f"d{i}:CATHODE"}])
+                     {f"pwm1:PWM{i-1}", f"rg{i}:1"}])
     nets.append(ground)
     if set(graph) != set.union(*nets):
         raise ValueError("Missing or extra terminal")
@@ -55,7 +62,7 @@ def check(path):
                 visited.add(pin); todo.extend(graph[pin]-visited)
         if visited != expected:
             raise ValueError("Open or crossed net: " + str(expected ^ visited))
-    return "PASS: one ESP32 proxy; IMU GPIO13/14; motors unpowered; charger isolated; topology only"
+    return "PASS: one ESP32 proxy; shared I2C; four PWM gate routes; motor link open; OE high; charger isolated; topology only"
 
 if __name__ == "__main__":
     try:

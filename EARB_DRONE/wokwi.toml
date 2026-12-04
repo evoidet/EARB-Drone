@@ -26,3 +26,7 @@ binary = "mosfet-n.chip.wasm"
 [[chip]]
 name = "tp4056"
 binary = "tp4056.chip.wasm"
+
+[[chip]]
+name = "pca9685"
+binary = "pca9685.chip.wasm"
