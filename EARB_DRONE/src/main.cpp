@@ -13,10 +13,61 @@ TwoWire imuBus(1);
 bool imuReady = false;
 bool cameraReady = false;
 
+bool writeImuRegister(uint8_t reg, uint8_t value) {
+    imuBus.beginTransmission(pins::MPU_ADDRESS);
+    imuBus.write(reg);
+    imuBus.write(value);
+
+    return imuBus.endTransmission() == 0;
+}
+
 bool initImu() {
-  if (!imuBus.begin(pins::MPU_SDA, pins::MPU_SCL, 100000)) return false;
-  imuBus.beginTransmission(pins::MPU_ADDRESS);
-  return imuBus.endTransmission() == 0;
+    if (!imuBus.begin(pins::MPU_SDA, pins::MPU_SCL, 100000)) {
+        return false;
+    }
+
+    return writeImuRegister(0x6B, 0x00) &&
+           writeImuRegister(0x1B, 0x00) &&
+           writeImuRegister(0x1C, 0x00);
+}
+
+int16_t readInt16() {
+    uint16_t high = imuBus.read();
+    uint16_t low = imuBus.read();
+
+    return static_cast<int16_t>((high << 8) | low);
+}
+
+void readImu() {
+    imuBus.beginTransmission(pins::MPU_ADDRESS);
+    imuBus.write(0x3B);
+
+    if (imuBus.endTransmission(false) != 0) {
+        Serial.println("IMU communication error");
+        return;
+    }
+
+    if (imuBus.requestFrom(
+        (uint8_t)pins::MPU_ADDRESS, (uint8_t)14) != 14) {
+        Serial.println("IMU read error");
+        return;
+    }
+
+    float ax = readInt16() / 16384.0f;
+    float ay = readInt16() / 16384.0f;
+    float az = readInt16() / 16384.0f;
+
+    readInt16(); // Temperature
+
+    float gx = readInt16() / 131.0f;
+    float gy = readInt16() / 131.0f;
+    float gz = readInt16() / 131.0f;
+
+    Serial.printf(
+        "ACC: X=%.2f Y=%.2f Z=%.2f | "
+        "GYRO: X=%.2f Y=%.2f Z=%.2f\n",
+        ax, ay, az, gx, gy, gz
+    );
 }
 
 #if !EARB_WOKWI_SIM
@@ -106,7 +157,17 @@ void setup() {
 }
 void loop() {
 #if !EARB_WOKWI_SIM
-  if (WiFi.status() == WL_CONNECTED) server.handleClient();
+    if (WiFi.status() == WL_CONNECTED) {
+        server.handleClient();
+    }
 #endif
-  delay(10);
+
+    static uint32_t lastRead = 0;
+
+    if (imuReady && millis() - lastRead >= 200) {
+        lastRead = millis();
+        readImu();
+    }
+
+    delay(10);
 }
