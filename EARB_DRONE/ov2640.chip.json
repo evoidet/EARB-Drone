@@ -1,0 +1,8 @@
+{
+  "name": "OV2640 (footprint only)",
+  "author": "EARB Drone Team",
+  "pins": [
+    "3V3", "GND", "SIOD", "SIOC", "XCLK", "PCLK", "VSYNC", "HREF",
+    "D0", "D1", "D2", "D3", "D4", "D5", "D6", "D7"
+  ]
+}
