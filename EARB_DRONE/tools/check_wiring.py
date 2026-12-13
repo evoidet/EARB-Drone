@@ -8,6 +8,7 @@ import tomllib
 
 def check(path):
     path = Path(path)
+    project_root = Path(__file__).resolve().parent.parent
     data = json.loads(path.read_text(encoding="utf-8-sig"))
     parts = {p["id"]: p for p in data["parts"]}
     if len(parts) != len(data["parts"]):
@@ -17,7 +18,7 @@ def check(path):
         raise ValueError("Expected one classic ESP32 proxy")
     if any(p["type"] in ("chip-ov2640", "chip-esp32cam") for p in parts.values()):
         raise ValueError("No separate camera model is allowed")
-    with (path.parent / "wokwi.toml").open("rb") as f:
+    with (project_root / "wokwi.toml").open("rb") as f:
         chips = tomllib.load(f)["chip"]
     if {c["name"] for c in chips} != {p["type"][5:] for p in parts.values() if p["type"].startswith("chip-")}:
         raise ValueError("Custom chip registrations mismatch")
@@ -66,6 +67,8 @@ def check(path):
 
 if __name__ == "__main__":
     try:
-        print(check(Path(sys.argv[1]) if len(sys.argv)>1 else Path(__file__).with_name("diagram.json")))
+        project_root = Path(__file__).resolve().parent.parent
+        diagram = Path(sys.argv[1]) if len(sys.argv) > 1 else project_root / "diagram.json"
+        print(check(diagram))
     except (OSError, ValueError, KeyError) as e:
         sys.exit(f"FAIL: {e}")

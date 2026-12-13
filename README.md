@@ -9,13 +9,19 @@
 Из каталога `EARB_DRONE`:
 
 ```powershell
-py check_wiring.py
+py tools/check_wiring.py
 pio run -e esp32-cam-wokwi
 pio run -e esp32-cam-hardware
 ```
 
 Запуск Wokwi из VS Code: `Wokwi: Start Simulator`. Используется `esp32-cam-wokwi`. Для реальной платы используется `esp32-cam-hardware`. microSD должна быть извлечена и не инициализироваться. GPIO13 — SDA, GPIO14 — SCL; MPU6050 по адресу 0x68, логика 3,3 В. Камера использует внутренние выводы AI Thinker. Для Wi-Fi используйте локальную конфигурацию `include/drone_config.h`, не публикуйте пароль. `/status` и `/capture` — диагностика, не видеопоток.
 
-Файлы старых моделей `ov2640.chip.*` и `esp32cam.chip.*` можно оставить в репозитории: они не зарегистрированы в активной схеме. `build_chips.py` остаётся без изменений.
+## Структура проекта
 
-См. [ARCHITECTURE_REPORT.md](ARCHITECTURE_REPORT.md).
+- `platformio.ini`, `diagram.json`, `wokwi.toml` — настройки сборки и корневые файлы Wokwi; оставьте их в корне `EARB_DRONE`.
+- `src/` и `include/` — код прошивки и настройки платы.
+- `chips/` — исходники, описания и собранные файлы пользовательских Wokwi-компонентов. Старые модели `ov2640.chip.*` и `esp32cam.chip.*` тоже хранятся здесь, но не используются активной схемой.
+- `tools/` — скрипты проверки проводки и сборки компонентов.
+- `docs/` — техническая документация; `diagrams/` — сохранённые версии схем.
+
+См. [отчёт об архитектуре](EARB_DRONE/docs/ARCHITECTURE_REPORT.md) и [заметки по стендовой схеме](EARB_DRONE/docs/WIRING_BENCH.md).

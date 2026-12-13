@@ -9,7 +9,7 @@ import tomllib
 
 
 def main():
-    root = Path(__file__).resolve().parent
+    root = Path(__file__).resolve().parent.parent
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cli", help="Path to wokwi-cli")
     args = parser.parse_args()
